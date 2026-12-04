@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Iconos Interactivos Sotcarga - Microinteracción 3D</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0a0e17;
+      color: #f1f5f9;
+    }
+
+    /* Efecto Botón 3D con elevación, sombra profunda y compresión al pulsar */
+    .icon-btn-3d {
+      position: relative;
+      background: linear-gradient(145deg, #171c26, #0e121a);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 24px;
+      box-shadow: 
+        0 14px 28px -6px rgba(0, 0, 0, 0.7),
+        0 8px 10px -6px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -3px 0 0 rgba(0, 0, 0, 0.4);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Hover: El botón sobresale con volumen 3D y resplandor activo */
+    .icon-btn-3d:hover {
+      transform: translateY(-8px) scale(1.03);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 
+        0 22px 35px -8px rgba(37, 99, 235, 0.45),
+        0 12px 18px -4px rgba(192, 132, 252, 0.35),
+        inset 0 1px 2px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -4px 0 0 rgba(15, 23, 42, 0.6);
+    }
+
+    .icon-btn-3d:hover .icon-img-wrapper {
+      transform: translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.5));
+    }
+
+    /* Active: Al oprimir/clic, se hunde simulando un interruptor/botón mecánico táctil */
+    .icon-btn-3d:active {
+      transform: translateY(3px) scale(0.97);
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 
+        0 4px 8px -2px rgba(0, 0, 0, 0.8),
+        inset 0 4px 10px 0 rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .icon-btn-3d:active .icon-img-wrapper {
+      transform: translateY(2px) scale(0.95);
+      filter: drop-shadow(0 2px 6px rgba(52, 211, 153, 0.4));
+    }
+
+    .icon-img-wrapper {
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Indicador de pulsación */
+    .press-badge {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .icon-btn-3d:hover .press-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<meta content="web_standard" name="shell-type"><style>.icon-btn-3d:hover .icon-img-wrapper { filter: none !important; }</style><style>.icon-btn-3d:hover .icon-img-wrapper { transform: none !important; }</style></head>
+<body class="min-h-screen flex flex-col justify-between p-6 sm:p-10 bg-[#0a0e17] selection:bg-blue-600 selection:text-white">
+<!-- Header -->
+<header class="max-w-6xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between pb-8 border-b border-slate-800/80 gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center p-2 shadow-inner">
+<img alt="Logo Sotcarga" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBdwu0qe4J_Q1h7rceUzmKVOnklDdhbjgiOyCst2Q5Z0fL8THY5gwi9deBypAkGci_ICfE9WDq7QdlnfbOsGzCaDalvAQKmDzN5TACB6JT3UKtVkPPPL9M77ENxZUF911T_byAiZXgKa5w1Vhav1b5PI5JVEGhLm8MBlKCdYCUiYPSZV_UAM6BHOqZrakKAzIEmThZTOZaCuBdDJvY9hndcjsFP135Ot8Jvp5gS8zgEOQ">
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-xl font-extrabold tracking-wider text-white">SOTCARGA S.A.S.</h1>
+<span class="px-2 py-0.5 text-[11px] font-semibold bg-blue-600/30 text-sky-400 border border-blue-500/40 rounded-full">ERP SÍSIFO</span>
+</div>
+<p class="text-xs text-slate-400">Microinteracciones 3D • Sistema Táctil y Elevación de Iconos</p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+<span>Interacción 3D: Pasa el cursor y haz clic</span>
+</div>
+</header>
+<!-- Contenedor Principal de Iconos -->
+<main class="max-w-6xl mx-auto w-full my-auto py-12"><div class="flex flex-col w-full gap-10">
+<!-- Encabezado de Sección Ejecutiva -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div class="flex flex-col gap-2 max-w-2xl">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-brand-cyan font-label-sm text-label-sm tracking-widest uppercase">
+          Arquitectura Modular 3D
+        </span>
+<span class="text-outline font-label-sm text-label-sm">30 MÓDULOS ACTIVOS</span>
+</div>
+
+
+</div>
+<!-- Indicador de Estado en Vivo -->
+<div class="flex items-center gap-4 bg-surface-container-low px-5 py-3 rounded-xl shadow-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">30 MÓDULOS ACTIVOS</span>
+<span class="font-label-lg text-label-lg text-status-approved flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-approved animate-pulse"></span>
+          Operación Sincronizada
+        </span>
+</div>
+<div class="h-8 w-px bg-surface-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">30 MÓDULOS ACTIVOS</span>
+<span class="font-label-lg text-label-lg text-brand-cyan" id="active-module-display">SÍSIFO-09 • Mensajes de Texto</span>
+</div>
+</div>
+</section>
+<!-- Cuadrícula Responsiva de 18 Módulos 3D (4 columnas en desktop) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- 01: Sísifo / Transporte y Flota -->
+<button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-01', 'Sísifo / Transporte y Flota')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Sísifo / Transporte y Flota" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrBh-V48-Vuz8v9mZhgupEEM8pxH339u64M1m0EWeu5F2womjilqzJci_FNl4PlA6K6NTCanrogsAeLsXWSFJ8DOjty92cgyZUl8eYl-KKx11gALSKK4zijcFa7gDnEXzLSV3QBN2oo-xjXNcGmliEs_KL7XPVG2m8J7IXrcI2LUk_z4PO6mszIXC1DsKkSusMy-JEwAL9ppfr0m5BFYNfV3rnFK2k1zrAlDfJwkMRsOFA"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Sísifo</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-05', 'Contabilidad')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Contabilidad" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrASQy_hkqwBBmLhLPbsyeHpFgpYXy2dHJl4uE93CbnstG5hL5eJ8yi2eoVNx-qQxDYJxRtj9gLJdiLTlz-vvzur78soMOnvvjpF83B-7ihqgL677rDu3flQxN20K-Qvu11aejb6HJmTR9eBoay7JbEnm5iUUAz7txR0OJ4WpVjpQMrIdSFX-LaEFM5PSpZVkaZ66bH38ZiI9LG9FPWGcXE3JTXjM4h3zMOdWOiVJuz4mw"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Contabilidad</h3></div></button>
+<!-- 02: Manifiestos RNDC -->
+<button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-06', 'Plan de Ruta')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Plan de Ruta" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrDND2A_jhrdX8VznX8b6gQgxhgD89mYorTGc4yrJJracJ20y1pjUqQqRi1sprYkeVOUAfB0yQ_lxFexNX5pIVjqjVsovadu1GHBqXCcCaGkHqN4WdXUIlrbeDF3YobWEZsjC6JC-cURICpRQ2CFrlMnhjuPh00SymFg0QxnRevvt6AOBzVMJJc5u7NGXjIvInFY9FzUP9EptXdDHruIjjNyeKkoKNtwEfa31FCOK_mz2w"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Plan de Ruta</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-07', 'Rastreo de Envíos')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Rastreo de Envíos" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrDkgMarojXU9xT6-hMgrkkUqZbHjhyf0PUkjvzR76O13DHYY_gPF0gfCQRe9Okkv0gWb8aGdBfSp5_XrRHdVcToTkYXXZEAqZrVcymgoveCXbsLVQObzYCYeNstMxs-lpXINjGOnaqSI_67LxUCJIgJyCQjpV34j4Qt1JNDvkn3N44tkEFXQCHEFnL1P6jFYj-iUnWaQ2mTBCzXPTInDQw8_HpnNCXmtTlCY5YhPeHxCg"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Rastreo de envios</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-02', 'Manifiestos RNDC')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Manifiestos RNDC" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrChNtBkFOqRk3Ms8dTq96P6aIxEupc_2fibToAP37StSnLLxfoFDVHhS87vaXznJA6zthHOFeIrI28OZIQM05kjuTg12oSM648DitcPk9Irz8uE7pzyUuW_oCWC0ujFOU3MXONcQSSHwCpN9wLwVif3bARSDJbDqIfymtuICfQUJw6Rk3JwBfeyeBJnNgsNPzb4qqZjA56zxTUixml8vKTQyLQHi3zzFg4Uk1n4HACq"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">INFORME UIAF</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-09', 'Mensajes de Texto')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Mensajes de Texto" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrBl1fhcbkn6Fse9aWzzGlYs5mKXvG9iV15hwikgwV_IOohqlJwDkRQrqnLSVKbxcXWtBMal5gXDyfzULrIFJ59jIoe-39UkuvPOSYF_ScgNsadrPXGpFN6aJ7KzKgtgH4KFrozvnrbWAP4rcGPRJAeMDDD7loTjGaAqxzm41_6fchNYTFvpvJlmsnDJw_0HaTKEU3Lo0OGC7crekQsyjy3l2MBtn02HqgsB2f_BP5iZSw"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Mensajes</h3></div></button>
+<!-- 03: Centro de Pagos -->
+<button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-11', 'MinTransporte / SuperTransporte')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="MinTransporte / SuperTransporte" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrD4KH8weezCkGMN2vd_KDgaV9AS3oW-FZvO1tNeOEkq08PvT5LW_C62fCJKrykxCNQcEKaYLiax3PdzDjW2c1J4bkiZa54lvUVQ56iaLzkqDk82Eqz9Srvmrfu5fnd56gWriBIth8KptqpdDwVOsONVhEbYHT2mj6BUj1zRLqnIx6M8XBOh8KOtcmoUMK9DHck6o9MmYQCi88odiv6PvR0SSygbuXdSWYNlhNNq0NfuCQ"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">RNDC MinTransporte</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-08', 'Informe UIAF / SIPLAFT')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Informe UIAF / SIPLAFT" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsthbgQcFjOHZzj9zuaM2iOXqLK_2kAaavEzjE1HPrp2MEtiOFbRTSlxzBjBYrCxZT5Y706mckHiB-JS1zzinShEotSnUHeE-fbUwl8rZzki7qzp1BwScLiY4L4akOiiviJXYWaFOX3d-W4EAg0mCmYJrCixOa8xyjIAPRwyS-BF3-jF_REaHj3WEzLs4P9bCOHG8lxcKVJe5em5btTeDvbKxqpshK18r-kM8S0inl"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">SUPER TRANSPORTE</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-10', 'RUNT')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="RUNT" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrCxnUomZx-MZXsoOyIJa-Irxp5qXl_WPqpKQIxeYqwa23ipNap33rN-RYqFQ9CO_Vdd3y50FHyjp4UEDpAt4JEvSiSx8jDtMdA1j3gMORZ2FbrbPQS-niHnLWBLUoSJJjh-TlWbV8ZSaQQRIwoR8gJMWLUxGfptDPKGQqijXUCtkwgIlki0tMq8_CbmiX1Y59Q6nLkQ4uSgIkwkz9t7dWBjh8NBXb0frCtSzSTkTMsEFA"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">RUNT</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-31', 'UIAF')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="UIAF" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrB9AN6RmQUUX23OVL0burACYDCjkdL6q9csNsIqxYywJmXRlUFjUHjJY6xbFGzBKNahKdLs_kFGKvc7Gzwp0bAYwS-vvl6laeYtAwiStvA95w6csyjv5obZ2LhndkBA2jLfzaNr2tYdMta67U_lyCjRQIz_niq5MGinCNS0cfilKFp-lPcPRMUE36HgkiB9LeAhJAdOzCEQ7NySKdtIaorman7KmOh03AfvsxJgUTIMHQ"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">UIAF</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-12', 'Papelera de Reciclaje')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Papelera de Reciclaje" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrDiTAFLIrGkEVewNzhUnhN4pxBLcmC4vuobW-tKh6W7bNgKHrst2hRpMv0zwPgA236Fmykw28scyTNk-UGZU_ELZ6KkHGzXaqylaFeDwRG-h5AKbxhFlDa8DB7TYYxvGlinWb0Mji8orEdqfkqJic3KRRVHMDgQ0wwNaZ8eEHPJmcqS_bx1bureMk9J7F0bwNX2bcrOd423RqoZzkEkdbHgOm0JpR6iPVLQhLYUrxwVfA"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Papelera</h3></div></button>
+</section>
+<div class="flex items-center gap-4 pt-4">
+<h3 class="font-headline-sm text-headline-sm text-brand-cyan tracking-widest uppercase">CONTABILIDAD</h3>
+<div class="h-px flex-1 bg-slate-800/80"></div>
+</div>
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<!-- 04: Trazabilidad GPS -->
+
+<!-- 12: Papelera de Reciclaje -->
+
+<!-- 13: Nómina -->
+
+<!-- 16: Facturación Electrónica -->
+
+<!-- 17: Mantenimiento y Flota -->
+
+<!-- 18: Configuración -->
+
+<button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-19', 'Cuentas')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Cuentas" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj3uCW4fmQgkyomOML9qf7H_NLmYr_zw111Mkw2Mg45IKSOIZY4eADPgF-OM5oYB1ejiMOFbnDJ_4BcXe8rwTNN8ufUUluskrzy_HojRSwpve_-kzGIj6LBbd-NcZqH-hX0TEdpQ2lyFeKKSuhfxB8n3jKzG0El5E_D4nT9cYDin3EEbF1WDXLAbZi4Dmq2GOkdKQbL6-hfDyCMg8C35sT1etsU-yzZIME2o04pM9E"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Cuentas</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-20', 'Costos')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Costos" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnbaaM4AmsbKLOMgwS9WT2lU4tl8VEDAE35qc_jf2QGiiMJ4vNXN_pKeY3eMm87FVAoDpBfqhtLU81p0mOGRbi-H2MTNbieSTgkdzCysisfrhGK_MHPAtUD6BaDAw90voDNakku5yJvQyd1nDRoWWVoOHz8PT-LLsVk9ghdTt0xjl2ahaA51XJ9C3iaogOPpUbO4vngyRH6lX-FC8ixixAV_6WjogcrmzCV7yesCwv"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">CENTRO DE Costos</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-21', 'Documentos')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Documentos" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8MpVeV_NF_Gs3aM8xV5iJaERHtLtbXM4FlnRifMl9TtO2Sq32txz95oFzHa-cmU0dijpgkLzngCUyDGhdKy2vpSay644-4jmCcaZFLOeEJEKW1QtjIVjTWMS_JargVBx-ZPlLGRRHVf60_lJ_iPz8kEOIdXEWvftLM4TAsrelGSxX30zhNKxYGQTb9PRTfpY6lVF0SU7hJLRXZ9usTKYml0wDMjJRTichwWii-Rr_"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Doc CONTABLES</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-22', 'Terceros')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Terceros" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZF6yoi_BjuFJfBs_ortCJkkowXCXMGPTN1iFtSlcxzAfYGrQNsbzMu0RXrJP3u0gvsGJ5lXYl_QHmcc--orHpSuXwzEDPDOPdJDTU4i0PW6HRHcqsfdMMT4GaDp3_GwZKlz9coyJ317HsLP5Wsm2zgRKEyjVyVt84ea8h24hfhc3mmBg1tlsRyaiF0dxq7Hrf_5IzBR-7qRGbzppt2zO_e6_ajtSEZo6X3Y3P3vz"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Terceros</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-13', 'Nómina')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Nómina" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrA7XaMuN94L7vHggi59qkK0_ZvTNXZ8aRMu25F6iLnv95SXXdWrFPNRERWWHIBSb1PNt0O6OZFPIaVIXBeGFIuU03Gn8GYWRlqMvlNMvrEFiPFZruaJM7R7CIgVW9qUQcB8HOGV2F7PSJGz8Q_3XvfATDfsDk_uRwvT9jyN-xUzxpR1DpuMlQuQufumEx_1kcuPkjmqMzR70uRu16guBNBNavPTTrxQXbrn0xovIu2KnA"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Nómina</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-23', 'Soporte')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Soporte" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCJ0cEA1MixHbAJzpHXtkiFNCMJ_LTuszIjilSv7ab2xA_5vDXwbATe5ZA2ly-F4Anhfc3-o8fPjNSjIXJajE79uJ6qmgjRi5ASYl80hY2sX-rqSf5GB03uWQzfb5_oYgaasZ-oDNVckEn_nHsmmEok1ljSWQxYbn9BuIaX_r4STQhmSZtO3ceFhWKH7Tt8Y-wJalrvh5kp2pGHf4etb1d8ir9V9DyLeSZ3lyk6EeB"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">DOC Soporte</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-24', 'Exportar')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Exportar" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSpm3VoDf7XFZLorpFhW9rw9-om1Akwk6KMu5yiUisI1uWlKCCKuDM80tcnwahTWc5QCWCn7pvSGMr8KASmOQZuzbC3YLZfqMRDGyYxtw_1N8qvwMtyGxeniSZ4AuGr-WH7O-0H4IOe0vr089ZGZOzeKWZlnom2T5jerpQyOQOcUpVRPnpDpCPGKF_QBpm197_UjlV32BmwhLmfGL5RDud4dmd1QFRsJMY6xzif6so"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Exportar</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-25', 'Cartera')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Cartera" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdKBadvy5BOXNCAnkk-170eDSvVPEOQAJcriIcH9DjE9fYas7kfBDo2V64Uj8HVqrl_8plUyL-bV762Lks-q5A6BD3q3fjtmfOjlVi_6nXgQnZikd9re2sfmWPsfXN4ItdSsj7FcJ0X1ePpxHfDKAoVAp7o5Dkoor3gh3oHlEwlkFNNYfliLbDeKOiQZCv_Cv_FqM5dwjL3grQh44CLTkV0QVzzOWVEPS_Ya2k6awr"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Cartera</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-26', 'Importación')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Importación" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHzKF4KB5DqV_CoW9m-yAgYao7xzlvd2cHay-KAd5321A_NUplPdCws2uo2fsYbfwTn7iuS-_conCKvFyiNSRYfz0lGsdUveSz9sFsdUiYu1kVCx5g8x4RW0z18PSX17LsGAtHEFJbIzLRRKs_odYuaRVT2uS-Pd2jnAYExu7xEW2afU0OJ8ujhrbM4JKLQyKWZtAoVLZ8jHzcq_TSA9nbIxjQ2Tqx3Pug_NrFnlBV"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Importación</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-27', 'Cierres')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Cierres" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMoD4mSM9q44irsvWLB2SmDXz0l9sbAqc6ZwXoCp2-3bY5LfHm6qp7LBKLINTG5EL5WCSP0Dofo-nJYLoCiUmSuGhD2scON0pBl_3i9hbOt9MuUw1rT6jN8N2DIrWGsYfqW30AywRo5FUGnrhDk2hHKIxvY3R6tK6gi3P1RRXUss3IQ2wv0aBtZq1hXNAeaN7Ebed0IPAJgwv1C69h2qcEltsYxLWrULZa3HPrbKMB"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Cierres</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-28', 'Informes')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Informes" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaSMkIKgZKp4wHOq_XqUgWT2N5Ulpr3IKRu9Vtm792SN3OlPeK2eabBl32Sbgaf-mxH68Yagkx2Rz_W-mR7bqEcL_Kj7YSD9XfQWn9v6FJifehkZK0gciEKLqTF9g4YHls_h56UwUkZ7opMytuNTY5tioRcSv04nrEm3mvQUwfu-tdtlThPN5kQKtMiWKtK-gH7jcBajjSCLaaqqWwAHnhcn40i9QpdTEz9bkG4SYa"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Informes</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-29', 'Libros')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Libros" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-4PrVBj4SXJOLyLpuM1i7b81aD1VcwZ4clG_9IE-FKFqcVotIN0Bf9Se2lDyDTNivqCgLMTOZJkw_wNLOFblVcCJGTE0FSVTYpPQaVIjcKdCH0P4Jk2mO6xm7DbpywKl2aPUgqYw8FiiP_KyBu_XTmiY46Y65NwxbS0pbExi9Y-sXSTAwEdZaVfLsUmFxcS3qYZhMArJpi-L-bo426fJue2Wah5D8hGuAXYhtc4Pw"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Libros</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-30', 'Color')" type="button" style="background: rgb(10, 13, 20);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Color" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBogNp8bFnV5vmB8f7Abz6K4kdk6q9F3ynUVXpwJU7-XZZHZy-wA_Kz2Ty6490LM1i8Cz_ZY0GfVERkK_FVWOkVgtNu6-nhX6vYQgHmuux3oC0Jc6JCuP_wAl0DCHO5AhkQ297iIfln2b7ArZjBSOtX6qU67PYVf-4xI71UxuJ5psN2WPs_IKo2sUJ2VGoVsDB4wdocpy6hyFV-nx6GeqKhiD5nnZumxov5Tk-gldu9"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Color</h3></div></button>
+</section>
+<!-- Leyenda Visual de Interacción 3D -->
+<div class="flex items-center gap-4 pt-4"><h3 class="font-headline-sm text-headline-sm text-brand-cyan tracking-widest uppercase">OTROS BOTONES</h3><div class="h-px flex-1 bg-slate-800/80"></div></div><section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-03', 'Centro de Pagos')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Centro de Pagos" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrAYJFObiY5cjjaxqEcAoUir8FDPd8q5S2VBvhtbxiQhp-Iphv8rUyTI5aWMPMkZCFYBKgucSnVrlDrIcR1ssJmIbynqeFBVU2AQRG-RJUADe5mb8AawfAGF2Tr8MdalFFEKqmrLQ3wnudYMxjpPcZVIIyvYTff0UulIgPqNbVoeNdvLfayrZ63pgkX6EAeAPfn7o5sWkeZKxs2WJe8Gv91uFDYHcv2gqf7_zGzdXCuo_g"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Pagos</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-04', 'Trazabilidad GPS')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Trazabilidad GPS" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrAUXGPUAfC3uNqKxYvrSCVCMP6hYENjf5O844QQfliTFZ7CQTITFP3JkCCa92awDSYnbvYgkLjn3urcov_7QKPgwLB3KVjN1DxTDb4rC24Hj55LLvrYnq4z8vUkCc9ngeBzxmO8ZmL9Md3opd0OTjFttA5Z0fFkz7tI3wHE6Sam8b8BOv_PzgLR-OFIbdkZ6FA4cRv0UtbThTjzU3IO-pe0QhtbZQzII9LIxM8uFY4ZQw"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">GPS</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-14', 'Conductores')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Conductores" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrDsGprqeyrKmIK46t7ixhJ1IwT6eYKWrX3tjYtboxFoHVhbgtXPqwNOxSJB46WUNcxWq7e5_QaNfTKa_IroNL4_eHMK6kyh0-gWM3AqeOs2prhd1n0DO0wW1f7FODVucTw76x7MbA2Mabh9FwEETIn7DMlNO_VHcM861UzKFfGmSnyujSD68NqC_PrvH1qw826vbid6XgxRsaKefrR-X63aBspmDcn93iYJ-eGMra6Ggg"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Conductores</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-15', 'Remesas y Despachos')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Remesas y Despachos" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrA5iW-oYrzRhqgNjgWn0Xx4mUViRhE005jXTZzUuQbHf3B7gyB5zX4UCI0VrW8N_5R1X3XX-BD9PoejNeOWVVsflVH-QpVyDDwSJJANtJCZsEy9RCDymnaJmrVPUya7sJuBqK7a7VjlddUqKslqfIJrcEW_ytyIlnMWhtOxSNWQwDUqqJJI-MohnVrR3rQ5TN6_n5wtGAWm-OcE1vmTdFFKMf8d4nqKmAob25lrOASgjQ"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Remesas</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-16', 'Facturación Electrónica')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Facturación Electrónica" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrC_YXbl4Y1Vkc1VB9ym6nfPr_vcTb6P09V90bt78ycSUBtJRKgPirtFQzRp-FMTTLDJHexJb1cKuO-MtHPQUXjgTck2Ov1Oq_svCAX-DYJzLDAT87fXZZrBqFSZneztFbzpOWqjooBtjG0Ze6IVOPyHmHdP-2QaTSl0RpvcbqTkBA9SggRtDmjTP7STTnKsT14u10x5zzE6DeWPpbydlzELpaTpmDpAj_VA5mjRtYSUyQ"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Facturación</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-17', 'Mantenimiento y Flota')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Mantenimiento y Flota" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrAk6_IEmq-pcP7L2qspbdO-zsDVREPuO3xDX6YnMpmxob0Ic3V47LCb5Rb8XewPbobH5uj3ytENe2u3PRMbqXFaMNJAdkbr3cQZ_og0GNwQPugZ-0jNyxo8N_4p8mWTtXvJybpfEfWgt-ggeaLr8okxfN_XL9UZugmgy1jVZ90bmvVS4vM6XDUVnJNQ-NQ8mPDdIX5ZRsryHJZomWmFym9A-ZxCdITOh_75WK_W3gQP"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Mantenimiento</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-18', 'Configuración')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="Configuración" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida/ALJJyrCmpMqSrPO2vGafIZNBPRajP7V6G-TESvDyrqA2H8PahH0uJSRCztm1OQZGGmJZf2XBKoh0Cv28jzV226HmqfCg141Gn41OwYtunlgIAeRI01Stp8tQe3ft5fnnSLYYZl752Yz6Y-N27Roo7H1LtsMRaNc7ZrBzVS9hlyNKI_LRGY1gnWCYe6jzYgRfUH_HDexH3Rsb44QnFRZmGTmhOghLbqReAqMRzB-Nh0atDN8"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">Configuración</h3></div></button><button class="icon-btn-3d flex flex-col justify-between text-left group min-w-0 p-2 overflow-hidden" onclick="selectModule('SÍSIFO-32', 'WHATSAPP API')" type="button" style="background: rgb(22, 27, 38);"><div class="icon-img-wrapper w-full flex items-center justify-center rounded-xl h-48 overflow-hidden"><img alt="WHATSAPP API" class="object-contain w-48 h-48" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQi7ITxY2u1xqf9tspYvHCWbNVTKR-MRxjzmN0_WFMbPOaLeliQFp4UTO7LokbAp0bEZPITxv_lEIM6arI284XBreDIDa6tN65OCdejLCbBaBx2Ud_5CZ5yPIuHM3nSoNgKRRitoIfp7Pzm3UHakF_OcsvuuM42TfhxVZHSrospOstcPu7THiyynMwhp_38ULml3Pk3iSyK1DjQIEPQOa6EMEe6q9eXPwluW0T3-oC"></div><div class="flex flex-col items-center justify-center w-full"><h3 class="font-headline-sm text-headline-sm text-on-surface text-center truncate w-full uppercase">WHATSAPP API</h3></div></button></section><section class="bg-surface-container-low rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-brand-cyan" style="font-variation-settings: &quot;FILL&quot; 1;">touch_app</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Guía de Microinteracción Táctil 3D</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Respuesta física simulada para cada módulo del ecosistema Sísifo.</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
+<div class="flex items-center gap-3 bg-surface-container px-4 py-2.5 rounded-xl">
+<span class="w-3 h-3 rounded-full bg-brand-cyan shadow-md"></span>
+<span class="font-label-md text-label-md text-on-surface">
+<strong class="text-brand-cyan">Hover:</strong> Sobresale con elevación y luz
+        </span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container px-4 py-2.5 rounded-xl">
+<span class="w-3 h-3 rounded-full bg-status-approved shadow-inner"></span>
+<span class="font-label-md text-label-md text-on-surface">
+<strong class="text-status-approved">Click:</strong> Se hunde como botón presionado
+        </span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  function selectModule(code, name) {
+    const display = document.getElementById('active-module-display');
+    if (display) {
+      display.textContent = code + ' • ' + name;
+    }
+  }
+</script></main>
+<!-- Footer -->
+<footer class="max-w-6xl mx-auto w-full pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+<div class="flex items-center gap-2">
+<img alt="Logo Sotcarga" class="w-5 h-5 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBdwu0qe4J_Q1h7rceUzmKVOnklDdhbjgiOyCst2Q5Z0fL8THY5gwi9deBypAkGci_ICfE9WDq7QdlnfbOsGzCaDalvAQKmDzN5TACB6JT3UKtVkPPPL9M77ENxZUF911T_byAiZXgKa5w1Vhav1b5PI5JVEGhLm8MBlKCdYCUiYPSZV_UAM6BHOqZrakKAzIEmThZTOZaCuBdDJvY9hndcjsFP135Ot8Jvp5gS8zgEOQ">
+<span><strong>SOTCARGA S.A.S.</strong> — Sistema de Transporte &amp; Logística ERP Sísifo © 2026</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sky-400">RNDC &amp; DIAN Homologado</span>
+<span>•</span>
+<span>Soporte: + (57) 322 714 5200</span>
+</div>
+</footer>
+
+
+
+
+</body></html>
